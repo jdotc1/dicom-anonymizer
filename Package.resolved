@@ -1,0 +1,15 @@
+{
+  "originHash" : "1b1ef112af61a7043788e11c4cbbc0977e2722747c4943d111a4ecb1cfe31f9f",
+  "pins" : [
+    {
+      "identity" : "lumen",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/jdotc1/Lumen",
+      "state" : {
+        "revision" : "e0c42d9b8587d5b411c8fbf7e429077d2aec6d63",
+        "version" : "2.1.3"
+      }
+    }
+  ],
+  "version" : 3
+}

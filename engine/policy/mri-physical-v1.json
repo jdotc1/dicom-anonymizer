@@ -1,0 +1,570 @@
+{
+  "policy_id": "mri-physical-v1",
+  "policy_version": "1.3.0",
+  "catalog_revision": "2026-12-31.2",
+  "description": "Fail-closed top-level allowlist for MRI acquisition, encoding, geometry, scanner-physics, and conversion metadata. Patient, institution, device-instance, dates/times, paths, free text, and unknown fields are omitted.",
+  "default_action": "drop",
+  "known_field_wrong_shape_action": "reject_file",
+  "unlisted_code_action": "drop",
+  "output_naming": "<numeric-patient>/Sidecars/Sidecar_<ordinal:06d>.json",
+  "fields": {
+    "AcquisitionDuration": {
+      "shape": "number",
+      "category": "timing",
+      "unit": "s",
+      "minimum": "0",
+      "maximum": "86400"
+    },
+    "AcquisitionMatrixPE": {
+      "shape": "integer",
+      "category": "acquisition",
+      "minimum": "0",
+      "maximum": "1000000"
+    },
+    "ArterialSpinLabelingType": {
+      "shape": "string",
+      "category": "acquisition",
+      "allowed_values": [
+        "CASL",
+        "PASL",
+        "PCASL"
+      ]
+    },
+    "BackgroundSuppression": {
+      "shape": "boolean",
+      "category": "acquisition",
+      "wrong_shape_action": "drop"
+    },
+    "BackgroundSuppressionNumberPulses": {
+      "shape": "integer",
+      "category": "acquisition",
+      "minimum": "0",
+      "maximum": "1000000",
+      "wrong_shape_action": "drop"
+    },
+    "BackgroundSuppressionPulseTime": {
+      "shape": "number_array",
+      "category": "timing",
+      "unit": "s",
+      "minimum": "-86400",
+      "maximum": "86400",
+      "max_items": 1024,
+      "wrong_shape_action": "drop"
+    },
+    "BandwidthPerPixelPhaseEncode": {
+      "shape": "number",
+      "category": "encoding",
+      "unit": "Hz",
+      "minimum": "0",
+      "maximum": "1000000000",
+      "wrong_shape_action": "drop"
+    },
+    "BaseResolution": {
+      "shape": "integer",
+      "category": "encoding",
+      "minimum": "0",
+      "maximum": "1000000",
+      "wrong_shape_action": "drop"
+    },
+    "BolusCutOffDelayTime": {
+      "shape": "number_or_array",
+      "category": "timing",
+      "unit": "s",
+      "minimum": "0",
+      "maximum": "86400",
+      "max_items": 1024,
+      "wrong_shape_action": "drop"
+    },
+    "BolusCutOffFlag": {
+      "shape": "boolean",
+      "category": "acquisition",
+      "wrong_shape_action": "drop"
+    },
+    "CompressedSensingFactor": {
+      "shape": "number",
+      "category": "acquisition",
+      "minimum": "0",
+      "maximum": "1000",
+      "wrong_shape_action": "drop"
+    },
+    "DelayTime": {
+      "shape": "number",
+      "category": "timing",
+      "unit": "s",
+      "minimum": "0",
+      "maximum": "86400"
+    },
+    "DerivedVendorReportedEchoSpacing": {
+      "shape": "number",
+      "category": "timing",
+      "unit": "s",
+      "minimum": "0",
+      "maximum": "86400"
+    },
+    "DwellTime": {
+      "shape": "number",
+      "category": "timing",
+      "unit": "s",
+      "minimum": "0",
+      "maximum": "86400"
+    },
+    "EchoNumber": {
+      "shape": "integer",
+      "category": "acquisition",
+      "minimum": "0",
+      "maximum": "1000000"
+    },
+    "EchoTime": {
+      "shape": "number_or_array",
+      "category": "timing",
+      "unit": "s",
+      "minimum": "0",
+      "maximum": "86400",
+      "max_items": 1024
+    },
+    "EchoTime1": {
+      "shape": "number",
+      "category": "timing",
+      "unit": "s",
+      "minimum": "0",
+      "maximum": "86400",
+      "wrong_shape_action": "drop"
+    },
+    "EchoTime2": {
+      "shape": "number",
+      "category": "timing",
+      "unit": "s",
+      "minimum": "0",
+      "maximum": "86400",
+      "wrong_shape_action": "drop"
+    },
+    "EchoTrainLength": {
+      "shape": "integer",
+      "category": "acquisition",
+      "minimum": "0",
+      "maximum": "1000000"
+    },
+    "EffectiveEchoSpacing": {
+      "shape": "number",
+      "category": "timing",
+      "unit": "s",
+      "minimum": "0",
+      "maximum": "86400"
+    },
+    "EstimatedEffectiveEchoSpacing": {
+      "shape": "number",
+      "category": "timing",
+      "unit": "s",
+      "minimum": "0",
+      "maximum": "86400"
+    },
+    "EstimatedTotalReadoutTime": {
+      "shape": "number",
+      "category": "timing",
+      "unit": "s",
+      "minimum": "0",
+      "maximum": "86400"
+    },
+    "FlipAngle": {
+      "shape": "number_or_array",
+      "category": "acquisition",
+      "unit": "deg",
+      "minimum": "0",
+      "maximum": "360",
+      "max_items": 1024
+    },
+    "FrequencyEncodingSteps": {
+      "shape": "integer",
+      "category": "encoding",
+      "minimum": "0",
+      "maximum": "1000000",
+      "wrong_shape_action": "drop"
+    },
+    "ImageOrientationPatientDICOM": {
+      "shape": "number_array",
+      "category": "geometry",
+      "minimum": "-1.01",
+      "maximum": "1.01",
+      "min_items": 6,
+      "max_items": 6
+    },
+    "ImagingFrequency": {
+      "shape": "number",
+      "category": "scanner",
+      "unit": "MHz",
+      "minimum": "0",
+      "maximum": "100000"
+    },
+    "InPlanePhaseEncodingDirectionDICOM": {
+      "shape": "string",
+      "category": "encoding",
+      "allowed_values": [
+        "COL",
+        "ROW"
+      ]
+    },
+    "InversionTime": {
+      "shape": "number",
+      "category": "timing",
+      "unit": "s",
+      "minimum": "0",
+      "maximum": "86400"
+    },
+    "LabelingDuration": {
+      "shape": "number_or_array",
+      "category": "timing",
+      "unit": "s",
+      "minimum": "0",
+      "maximum": "86400",
+      "max_items": 1024,
+      "wrong_shape_action": "drop"
+    },
+    "M0Estimate": {
+      "shape": "number",
+      "category": "acquisition",
+      "minimum": "0",
+      "maximum": "1000000000000",
+      "wrong_shape_action": "drop"
+    },
+    "M0Type": {
+      "shape": "string",
+      "category": "acquisition",
+      "allowed_values": [
+        "Absent",
+        "Estimate",
+        "Included",
+        "Separate"
+      ],
+      "wrong_shape_action": "drop"
+    },
+    "MRAcquisitionType": {
+      "shape": "string",
+      "category": "acquisition",
+      "allowed_values": [
+        "2D",
+        "3D"
+      ]
+    },
+    "MTState": {
+      "shape": "boolean",
+      "category": "acquisition",
+      "wrong_shape_action": "drop"
+    },
+    "MagneticFieldStrength": {
+      "shape": "number",
+      "category": "scanner",
+      "unit": "T",
+      "minimum": "0",
+      "maximum": "100"
+    },
+    "Modality": {
+      "shape": "string",
+      "category": "acquisition",
+      "allowed_values": [
+        "MR"
+      ]
+    },
+    "MultibandAccelerationFactor": {
+      "shape": "number",
+      "category": "acquisition",
+      "minimum": "0",
+      "maximum": "100"
+    },
+    "NonlinearGradientCorrection": {
+      "shape": "boolean",
+      "category": "acquisition"
+    },
+    "NumberOfAverages": {
+      "shape": "number",
+      "category": "acquisition",
+      "minimum": "0",
+      "maximum": "1000000"
+    },
+    "ParallelReductionFactorInPlane": {
+      "shape": "number",
+      "category": "acquisition",
+      "minimum": "0",
+      "maximum": "100"
+    },
+    "ParallelReductionFactorOutOfPlane": {
+      "shape": "number",
+      "category": "acquisition",
+      "minimum": "0",
+      "maximum": "100",
+      "wrong_shape_action": "drop"
+    },
+    "PartialFourier": {
+      "shape": "number",
+      "category": "acquisition",
+      "minimum": "0",
+      "maximum": "1"
+    },
+    "PartialFourierDirection": {
+      "shape": "string",
+      "category": "encoding",
+      "allowed_values": [
+        "COMBINATION",
+        "FREQUENCY",
+        "PHASE",
+        "SLICE_SELECT"
+      ],
+      "wrong_shape_action": "drop"
+    },
+    "PatientPosition": {
+      "shape": "string",
+      "category": "geometry",
+      "allowed_values": [
+        "FFDL",
+        "FFDR",
+        "FFP",
+        "FFS",
+        "HFDL",
+        "HFDR",
+        "HFP",
+        "HFS"
+      ]
+    },
+    "PercentPhaseFOV": {
+      "shape": "number",
+      "category": "encoding",
+      "minimum": "0",
+      "maximum": "10000",
+      "wrong_shape_action": "drop"
+    },
+    "PercentSampling": {
+      "shape": "number",
+      "category": "encoding",
+      "minimum": "0",
+      "maximum": "10000",
+      "wrong_shape_action": "drop"
+    },
+    "PhaseEncodingAxis": {
+      "shape": "string",
+      "category": "encoding",
+      "allowed_values": [
+        "i",
+        "j",
+        "k"
+      ],
+      "wrong_shape_action": "drop"
+    },
+    "PhaseEncodingDirection": {
+      "shape": "string",
+      "category": "encoding",
+      "pattern": "[ijk]-?"
+    },
+    "PhaseEncodingSteps": {
+      "shape": "integer",
+      "category": "encoding",
+      "minimum": "0",
+      "maximum": "1000000",
+      "wrong_shape_action": "drop"
+    },
+    "PhaseEncodingStepsNoPartialFourier": {
+      "shape": "integer",
+      "category": "encoding",
+      "minimum": "0",
+      "maximum": "1000000",
+      "wrong_shape_action": "drop"
+    },
+    "PhaseEncodingStepsOutOfPlane": {
+      "shape": "integer",
+      "category": "encoding",
+      "minimum": "0",
+      "maximum": "1000000",
+      "wrong_shape_action": "drop"
+    },
+    "PhaseOversampling": {
+      "shape": "number",
+      "category": "encoding",
+      "minimum": "0",
+      "maximum": "10000",
+      "wrong_shape_action": "drop"
+    },
+    "PhaseResolution": {
+      "shape": "number",
+      "category": "encoding",
+      "minimum": "0",
+      "maximum": "10000",
+      "wrong_shape_action": "drop"
+    },
+    "PixelBandwidth": {
+      "shape": "number",
+      "category": "encoding",
+      "unit": "Hz",
+      "minimum": "0",
+      "maximum": "1000000000"
+    },
+    "PostLabelingDelay": {
+      "shape": "number_or_array",
+      "category": "timing",
+      "unit": "s",
+      "minimum": "0",
+      "maximum": "86400",
+      "max_items": 1024
+    },
+    "ReconMatrixPE": {
+      "shape": "integer",
+      "category": "acquisition",
+      "minimum": "0",
+      "maximum": "1000000"
+    },
+    "RefLinesPE": {
+      "shape": "integer",
+      "category": "encoding",
+      "minimum": "0",
+      "maximum": "1000000",
+      "wrong_shape_action": "drop"
+    },
+    "RepetitionTime": {
+      "shape": "number",
+      "category": "timing",
+      "unit": "s",
+      "minimum": "0",
+      "maximum": "86400"
+    },
+    "RepetitionTimeExcitation": {
+      "shape": "number",
+      "category": "timing",
+      "unit": "s",
+      "minimum": "0",
+      "maximum": "86400"
+    },
+    "RepetitionTimeInversion": {
+      "shape": "number",
+      "category": "timing",
+      "unit": "s",
+      "minimum": "0",
+      "maximum": "86400"
+    },
+    "RepetitionTimePreparation": {
+      "shape": "number_or_array",
+      "category": "timing",
+      "unit": "s",
+      "minimum": "0",
+      "maximum": "86400",
+      "max_items": 1024
+    },
+    "ScanOptions": {
+      "shape": "codes",
+      "category": "acquisition",
+      "allowed_values": [
+        "CG",
+        "FC",
+        "FS",
+        "IR",
+        "PER",
+        "PFF",
+        "PFP",
+        "PPG",
+        "RG",
+        "SP"
+      ]
+    },
+    "ScanningSequence": {
+      "shape": "codes",
+      "category": "acquisition",
+      "allowed_values": [
+        "EP",
+        "GR",
+        "IR",
+        "RM",
+        "SE"
+      ]
+    },
+    "SequenceVariant": {
+      "shape": "codes",
+      "category": "acquisition",
+      "allowed_values": [
+        "MP",
+        "MTC",
+        "NONE",
+        "OSP",
+        "SK",
+        "SP",
+        "SS",
+        "TRSS"
+      ]
+    },
+    "SeriesNumber": {
+      "shape": "integer",
+      "category": "acquisition",
+      "minimum": "0",
+      "maximum": "2147483647",
+      "wrong_shape_action": "drop"
+    },
+    "SliceEncodingDirection": {
+      "shape": "string",
+      "category": "encoding",
+      "pattern": "[ijk]-?"
+    },
+    "SliceThickness": {
+      "shape": "number",
+      "category": "geometry",
+      "unit": "mm",
+      "minimum": "0",
+      "maximum": "10000"
+    },
+    "SliceTiming": {
+      "shape": "number_array",
+      "category": "timing",
+      "unit": "s",
+      "minimum": "-86400",
+      "maximum": "86400",
+      "max_items": 10000
+    },
+    "SpacingBetweenSlices": {
+      "shape": "number",
+      "category": "geometry",
+      "unit": "mm",
+      "minimum": "0",
+      "maximum": "10000"
+    },
+    "SpoilingState": {
+      "shape": "boolean",
+      "category": "acquisition"
+    },
+    "TotalReadoutTime": {
+      "shape": "number",
+      "category": "timing",
+      "unit": "s",
+      "minimum": "0",
+      "maximum": "86400"
+    },
+    "Units": {
+      "shape": "string",
+      "category": "acquisition",
+      "allowed_values": [
+        "Hz",
+        "T",
+        "arbitrary",
+        "rad",
+        "rad/s"
+      ],
+      "wrong_shape_action": "drop"
+    },
+    "VendorReportedEchoSpacing": {
+      "shape": "number",
+      "category": "timing",
+      "unit": "s",
+      "minimum": "0",
+      "maximum": "86400",
+      "wrong_shape_action": "drop"
+    },
+    "VolumeTiming": {
+      "shape": "number_array",
+      "category": "timing",
+      "unit": "s",
+      "minimum": "0",
+      "maximum": "86400",
+      "max_items": 10000
+    },
+    "WaterFatShift": {
+      "shape": "number",
+      "category": "encoding",
+      "minimum": "0",
+      "maximum": "100000",
+      "wrong_shape_action": "drop"
+    }
+  }
+}
